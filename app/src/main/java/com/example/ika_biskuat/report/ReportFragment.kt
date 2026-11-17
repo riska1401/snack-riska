@@ -2,11 +2,12 @@ package com.example.ika_biskuat.report
 
 import android.app.DatePickerDialog
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.ika_biskuat.BaseActivity
 import com.example.ika_biskuat.R
 import com.example.ika_biskuat.databinding.FragmentReportBinding
@@ -18,6 +19,7 @@ class ReportFragment : Fragment() {
     private val binding get() = _binding!!
 
     private var selectedDateStr: String = "2026-10-16"
+    private var reportList: List<ReportItem> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,23 +32,30 @@ class ReportFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Tombol Kembali ke Home
         binding.btnBack.setOnClickListener {
             (requireActivity() as? BaseActivity)?.setSelectedBottomNavItem(R.id.nav_home)
         }
 
-        // Tampilkan tanggal default
         binding.tvSelectedDate.text = selectedDateStr
+        binding.rvLaporanTransaksi.layoutManager = LinearLayoutManager(requireContext())
+        updateReportData()
 
-        // Tombol Pilih Tanggal (Memicu Dialog Kalender Pop-up Bawaan Android yang Rapi)
         binding.btnSelectDate.setOnClickListener {
             showDatePickerDialog()
         }
 
-        // Aksi Tombol Ekspor PDF
         binding.btnExportPdf.setOnClickListener {
             generatePdfReport()
         }
+    }
+
+    private fun updateReportData() {
+        reportList = listOf(
+            ReportItem(selectedDateStr, "Panen TBS", "Blok A Utama", "2.500 Kg", isPengeluaran = false),
+            ReportItem(selectedDateStr, "Pupuk NPK", "Subsidi KUD", "Rp 500.000", isPengeluaran = true),
+            ReportItem(selectedDateStr, "Panen TBS", "Blok B", "1.800 Kg", isPengeluaran = false)
+        )
+        binding.rvLaporanTransaksi.adapter = ReportAdapter(reportList)
     }
 
     private fun showDatePickerDialog() {
@@ -60,6 +69,7 @@ class ReportFragment : Fragment() {
             { _, selectedYear, selectedMonth, selectedDay ->
                 selectedDateStr = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
                 binding.tvSelectedDate.text = selectedDateStr
+                updateReportData()
                 Toast.makeText(requireContext(), "Periode dipilih: $selectedDateStr", Toast.LENGTH_SHORT).show()
             },
             year, month, day
@@ -69,11 +79,9 @@ class ReportFragment : Fragment() {
 
     private fun generatePdfReport() {
         val headers = listOf("Tanggal", "Kategori", "Keterangan", "Jumlah")
-        val dataRows = listOf(
-            listOf(selectedDateStr, "Panen TBS", "Blok A Utama", "2500 Kg"),
-            listOf(selectedDateStr, "Pupuk NPK", "Subsidi KUD", "Rp 500k"),
-            listOf(selectedDateStr, "Panen TBS", "Blok B", "1800 Kg")
-        )
+        val dataRows = reportList.map {
+            listOf(it.tanggal, it.kategori, it.keterangan, it.jumlah)
+        }
 
         PdfExporter.exportToPdf(
             context = requireContext(),
