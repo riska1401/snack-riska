@@ -52,11 +52,16 @@ class ProfileFragment : Fragment() {
         AlertDialog.Builder(requireContext())
             .setTitle("Konfirmasi Keluar")
             .setMessage("Apakah Anda yakin ingin keluar dari akun SEMAWIT?")
-            .setPositiveButton("Ya, Keluar") { _, _ ->
+            .setPositiveButton("Ya, Keluar") { dialog, _ ->
                 val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-                sharedPref.edit().clear().apply()
+                sharedPref.edit()
+                    .remove("isLogin")
+                    .remove("username")
+                    .remove("user_email")
+                    .apply()
 
                 Toast.makeText(requireContext(), "Berhasil Logout", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
 
                 val intent = Intent(requireContext(), AuthActivity::class.java)
                 startActivity(intent)

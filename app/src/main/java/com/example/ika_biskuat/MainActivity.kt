@@ -2,6 +2,7 @@ package com.example.ika_biskuat
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ika_biskuat.databinding.ActivityMainBinding
@@ -36,7 +37,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, DeveloperActivity::class.java))
         }
 
-        // 5. Fitur Logout (Hapus SharedPreferences)
+        // 5. Fitur Logout (Hapus sesi login saja, pertahankan hasSeenOnboarding)
         binding.btnLogout.setOnClickListener {
             val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
 
@@ -44,10 +45,13 @@ class MainActivity : AppCompatActivity() {
                 .setTitle("Konfirmasi Logout")
                 .setMessage("Apakah Anda yakin ingin keluar?")
                 .setPositiveButton("Ya") { dialog, _ ->
-                    val editor = sharedPref.edit()
-                    editor.clear()
-                    editor.apply()
+                    sharedPref.edit()
+                        .remove("isLogin")
+                        .remove("username")
+                        .remove("user_email")
+                        .apply()
 
+                    Toast.makeText(this, "Berhasil Logout", Toast.LENGTH_SHORT).show()
                     dialog.dismiss()
 
                     val intent = Intent(this, AuthActivity::class.java)

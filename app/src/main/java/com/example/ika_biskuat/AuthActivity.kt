@@ -6,6 +6,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ika_biskuat.databinding.ActivityAuthBinding
+import com.example.ika_biskuat.model.UserModel
+import com.example.ika_biskuat.network.SecurityHelper
+import com.example.ika_biskuat.network.SupabaseClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class AuthActivity : AppCompatActivity() {
 
@@ -16,51 +22,60 @@ class AuthActivity : AppCompatActivity() {
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Tombol Login Utama
         binding.btnLogin.setOnClickListener {
-            val usernameInput = binding.etUsername.text.toString().trim()
+            val emailInput = binding.etUsername.text.toString().trim()
             val passwordInput = binding.etPassword.text.toString().trim()
 
-            // Ambil data yang tersimpan di SharedPreferences dari hasil registrasi
-            val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-            val savedUsername = sharedPref.getString("reg_username", null)
-            val savedPassword = sharedPref.getString("reg_password", null)
-
-            // Kondisi Login:
-            // - Kondisi A: Sesuai dengan data registrasi SharedPreferences
-            val isRegisteredLogin = (usernameInput == savedUsername && passwordInput == savedPassword && savedUsername != null)
-            // - Kondisi B: Sesuai dengan login bawaan proyek awal (username == password)
-            val isDefaultLogin = (usernameInput.isNotEmpty() && usernameInput == passwordInput)
-
-            if (isRegisteredLogin || isDefaultLogin) {
-                // Simpan status sesi login aktif
-                val editor = sharedPref.edit()
-                editor.putBoolean("isLogin", true)
-                editor.putString("username", usernameInput)
-                editor.apply()
-
-                Toast.makeText(this, "Login Berhasil! Selamat Datang $usernameInput", Toast.LENGTH_SHORT).show()
-
-                // Pindah ke halaman utama BaseActivity (Bottom Navigation SEMAWIT)
-                val intent = Intent(this, BaseActivity::class.java)
-                startActivity(intent)
-                finish() // Menutup AuthActivity agar tidak bisa di-back
-            } else {
-                // Tampilkan pesan error menggunakan MaterialAlertDialog jika login gagal
-                AlertDialog.Builder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Username dan Password tidak sesuai! Harap periksa kembali.")
-                    .setPositiveButton("OK") { dialog, _ ->
-                        dialog.dismiss()
-                    }
-                    .show()
+            if (emailInput.isEmpty() || passwordInput.isEmpty()) {
+                Toast.makeText(this, "Email dan Password wajib diisi!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+
+            binding.btnLogin.isEnabled = false
+            binding.btnLogin.text = "Memeriksa..."
+
+            val hashedPassword = SecurityHelper.hashSha256(passwordInput)
+
+            // Wajib gunakan awalan "eq." untuk filter PostgREST Supabase
+            SupabaseClient.apiService.loginUser("eq.$emailInput", "eq.$hashedPassword")
+                .enqueue(object : Callback<List<UserModel>> {
+                    override fun onResponse(call: Call<List<UserModel>>, response: Response<List<UserModel>>) {
+                        binding.btnLogin.isEnabled = true
+                        binding.btnLogin.text = "Login"
+
+                        val userList = response.body()
+                        if (response.isSuccessful && !userList.isNullOrEmpty()) {
+                            val loggedInUser = userList[0]
+                            val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+                            with(sharedPref.edit()) {
+                                putBoolean("isLogin", true)
+                                putString("username", loggedInUser.nama)
+                                putString("user_email", loggedInUser.email)
+                                apply()
+                            }
+
+                            Toast.makeText(this@AuthActivity, "Selamat Datang, ${loggedInUser.nama}!", Toast.LENGTH_SHORT).show()
+                            startActivity(Intent(this@AuthActivity, BaseActivity::class.java))
+                            finish()
+                        } else {
+                            AlertDialog.Builder(this@AuthActivity)
+                                .setTitle("Login Gagal")
+                                .setMessage("Email atau Password tidak ditemukan di database Supabase!")
+                                .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+                                .show()
+                        }
+                    }
+
+                    override fun onFailure(call: Call<List<UserModel>>, t: Throwable) {
+                        binding.btnLogin.isEnabled = true
+                        binding.btnLogin.text = "Login"
+                        Toast.makeText(this@AuthActivity, "Error Jaringan: ${t.message}", Toast.LENGTH_LONG).show()
+                    }
+                })
         }
 
-        // 2. Tombol Navigasi ke Halaman "Register With Gmail"
         binding.btnGoToRegister?.setOnClickListener {
-            val intent = Intent(this, RegisterGmailActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegisterGmailActivity::class.java))
         }
     }
 }

@@ -8,18 +8,14 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.ika_biskuat.R
+import com.example.ika_biskuat.model.TransaksiModel
 import com.google.android.material.card.MaterialCardView
-
-data class ReportItem(
-    val tanggal: String,
-    val kategori: String,
-    val keterangan: String,
-    val jumlah: String,
-    val isPengeluaran: Boolean = false
-)
+import java.text.NumberFormat
+import java.util.Locale
 
 class ReportAdapter(
-    private val items: List<ReportItem>
+    private val items: List<TransaksiModel>,
+    private val onItemClick: (TransaksiModel) -> Unit
 ) : RecyclerView.Adapter<ReportAdapter.ReportViewHolder>() {
 
     class ReportViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -39,19 +35,18 @@ class ReportAdapter(
     override fun onBindViewHolder(holder: ReportViewHolder, position: Int) {
         val item = items[position]
         val context = holder.itemView.context
+        val formatRp = NumberFormat.getCurrencyInstance(Locale("in", "ID"))
 
-        holder.tvKategori.text = item.kategori
-        holder.tvKeterangan.text = "${item.keterangan} • ${item.tanggal}"
-        holder.tvJumlah.text = item.jumlah
+        holder.tvKategori.text = "${item.nama_pupuk} (${item.jumlah} Sak)"
+        holder.tvKeterangan.text = "${item.nama_pembeli} • ${item.tanggal}"
+        holder.tvJumlah.text = formatRp.format(item.total_harga)
 
-        if (item.isPengeluaran) {
-            holder.cardIconBg.setCardBackgroundColor(ContextCompat.getColor(context, R.color.gold_tile_bg))
-            holder.ivIcon.setImageResource(android.R.drawable.ic_menu_sort_by_size)
-            holder.tvJumlah.setTextColor(ContextCompat.getColor(context, R.color.blue_icon_bg))
-        } else {
-            holder.cardIconBg.setCardBackgroundColor(ContextCompat.getColor(context, R.color.semawit_green))
-            holder.ivIcon.setImageResource(android.R.drawable.ic_menu_today)
-            holder.tvJumlah.setTextColor(ContextCompat.getColor(context, R.color.semawit_green))
+        holder.cardIconBg.setCardBackgroundColor(ContextCompat.getColor(context, R.color.semawit_green))
+        holder.ivIcon.setImageResource(android.R.drawable.ic_menu_today)
+        holder.tvJumlah.setTextColor(ContextCompat.getColor(context, R.color.semawit_green))
+
+        holder.itemView.setOnClickListener {
+            onItemClick(item)
         }
     }
 
