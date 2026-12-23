@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Handle Garis Atas -->
+    <View
+        android:layout_width="44dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="#D1D5DB" />
+
+    <TextView
+        android:id="@+id/tvBsNamaPupuk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppinsbold"
+        android:text="Pupuk NPK 16-16-16"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tvBsHargaPupuk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/poppinsbold"
+        android:text="Rp 450.000 / sak (50 Kg)"
+        android:textColor="@color/semawit_green"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvBsDeskripsiPupuk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/poppinsregular"
+        android:lineSpacingExtra="3dp"
+        android:text="Pupuk majemuk seimbang untuk menunjang pertumbuhan vegetatif dan bobot buah kelapa sawit. Tersedia di KUD Mitra."
+        android:textColor="@color/text_body"
+        android:textSize="13sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBsTukarSekarang"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/semawit_green"
+        android:fontFamily="@font/poppinsbold"
+        android:text="Ajukan Penukaran Saldo Pupuk"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:cornerRadius="25dp" />
+</LinearLayout>

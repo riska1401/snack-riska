@@ -2,46 +2,87 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="165dp"
-    app:cardBackgroundColor="@color/semawit_green_dark"
-    app:cardCornerRadius="20dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="18dp"
     app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    app:strokeColor="#E0E8E3"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="10dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/ivPupukImage"
-            android:layout_width="76dp"
-            android:layout_height="76dp"
-            android:src="@drawable/logosemawit" />
-
-        <TextView
-            android:id="@+id/tvPupukHarga"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppinsregular"
-            android:text="Rp 450.000 / sak"
-            android:textColor="#E8F5E9"
-            android:textSize="10sp" />
-
-        <TextView
-            android:id="@+id/tvPupukNama"
+        <!-- BAGIAN ATAS: FOTO PRODUK UTUH -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="28dp"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_input_pill"
-            android:backgroundTint="@color/gold_tile_bg"
-            android:fontFamily="@font/poppinsbold"
-            android:gravity="center"
-            android:text="Pupuk NPK"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
+            android:layout_height="120dp"
+            android:background="#F5F7F6"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/ivPupukImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_pupuk_npk" />
+        </FrameLayout>
+
+        <!-- BAGIAN BAWAH: INFO PRODUK PUTIH BERSIH -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvPupukNama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppinsbold"
+                android:maxLines="1"
+                android:text="Pupuk NPK"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvPupukHarga"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppinsbold"
+                    android:maxLines="1"
+                    android:text="Rp 450.000 / sak"
+                    android:textColor="@color/semawit_green"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_input_pill"
+                    android:backgroundTint="#FFD54F"
+                    android:fontFamily="@font/poppinsbold"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Detail"
+                    android:textColor="@color/semawit_green"
+                    android:textSize="9.5sp" />
+            </LinearLayout>
+
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

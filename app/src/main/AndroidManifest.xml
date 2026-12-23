@@ -4,6 +4,16 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Izin Hardware Kamera & Penyimpanan untuk Fitur Camera & QR Code -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -59,6 +69,8 @@
         <activity
             android:name=".pertemuan3.DetailBiskuatActivity"
             android:exported="false" />
+
+        <!-- 8. Register Flow -->
         <activity
             android:name=".RegisterGmailActivity"
             android:exported="false"
@@ -71,6 +83,14 @@
             android:name=".RegisterSuccessActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- 9. Activity Baru: Scanner QR Code Gudang SEMAWIT -->
+        <activity
+            android:name=".transaction.ScanQrActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- FileProvider untuk Ekspor PDF & Berbagi File -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -80,6 +100,19 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <activity
+            android:name=".InputPanenActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DataLahanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".NotificationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

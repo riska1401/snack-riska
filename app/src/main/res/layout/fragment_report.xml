@@ -4,21 +4,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/semawit_green"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- HEADER HIJAU -->
+        <!-- HEADER HIJAU + RINGKASAN -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
             android:paddingTop="24dp"
-            android:paddingBottom="26dp">
+            android:paddingBottom="24dp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -31,7 +32,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:padding="4dp"
-                    android:src="@android:drawable/ic_menu_revert"
+                    android:src="@drawable/ic_arrow_back_white"
                     app:tint="@color/white" />
 
                 <TextView
@@ -42,12 +43,32 @@
                     android:text="Laporan SEMAWIT"
                     android:textColor="@color/white"
                     android:textSize="20sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnNotification"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:src="@android:drawable/ic_popup_reminder"
+                        app:tint="@color/semawit_green" />
+                </com.google.android.material.card.MaterialCardView>
             </RelativeLayout>
 
+            <!-- Baris Total Panen & Subsidi Pupuk -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="20dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -62,12 +83,14 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppinsregular"
                         android:text="↗ Total Panen Tercatat"
-                        android:textColor="#E8F5E9"
+                        android:textColor="#D0E8DA"
                         android:textSize="11sp" />
 
                     <TextView
+                        android:id="@+id/tvTotalPanen"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppinsbold"
                         android:text="4.300 Kg"
                         android:textColor="@color/white"
@@ -76,7 +99,7 @@
 
                 <View
                     android:layout_width="1dp"
-                    android:layout_height="34dp"
+                    android:layout_height="36dp"
                     android:layout_marginHorizontal="12dp"
                     android:background="#66FFFFFF" />
 
@@ -91,12 +114,14 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppinsregular"
                         android:text="↘ Subsidi Pupuk KUD"
-                        android:textColor="#E8F5E9"
+                        android:textColor="#D0E8DA"
                         android:textSize="11sp" />
 
                     <TextView
+                        android:id="@+id/tvTotalSubsidi"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppinsbold"
                         android:text="Rp 500.000"
                         android:textColor="#FFD54F"
@@ -105,11 +130,11 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- KONTEN MELENGKUNG -->
+        <!-- PANEL KONTEN BAWAH TOP ROUNDED -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:cardBackgroundColor="@color/surface_base"
+            app:cardBackgroundColor="#F4F8F5"
             app:cardElevation="0dp"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.TopRounded"
             app:strokeWidth="0dp">
@@ -118,31 +143,35 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="22dp">
+                android:paddingHorizontal="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="28dp">
 
-                <!-- KARTU FILTER PERIODE -->
+                <!-- KARTU PERIODE LAPORAN KUD -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="1.5dp"
                     app:strokeWidth="0dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="16dp">
 
-                        <RelativeLayout
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
                             <LinearLayout
-                                android:layout_width="wrap_content"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
+                                android:layout_weight="1"
                                 android:orientation="vertical">
 
                                 <TextView
@@ -151,68 +180,77 @@
                                     android:fontFamily="@font/poppinsregular"
                                     android:text="Periode Laporan KUD"
                                     android:textColor="@color/text_muted"
-                                    android:textSize="12sp" />
+                                    android:textSize="11sp" />
 
                                 <TextView
-                                    android:id="@+id/tvSelectedDate"
+                                    android:id="@+id/tvPeriode"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
                                     android:fontFamily="@font/poppinsbold"
-                                    android:text="2026-10-16"
+                                    android:text="Semua Periode"
                                     android:textColor="@color/text_primary"
-                                    android:textSize="22sp" />
+                                    android:textSize="16sp" />
                             </LinearLayout>
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_centerVertical="true"
                                 android:background="@drawable/bg_input_pill"
+                                android:backgroundTint="#E8F5E9"
                                 android:fontFamily="@font/poppinsbold"
                                 android:paddingHorizontal="12dp"
                                 android:paddingVertical="5dp"
                                 android:text="Siap Cetak"
                                 android:textColor="@color/semawit_green"
                                 android:textSize="11sp" />
-                        </RelativeLayout>
+                        </LinearLayout>
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/btnSelectDate"
+                        <!-- TOMBOL UBAH TANGGAL (TANPA STROKE HITAM) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnUbahPeriode"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            app:cardBackgroundColor="@color/input_pill_bg"
-                            app:cardCornerRadius="24dp"
-                            app:cardElevation="0dp">
+                            android:layout_height="44dp"
+                            android:layout_marginTop="14dp"
+                            android:fontFamily="@font/poppinsbold"
+                            android:text="Ubah Tanggal Periode"
+                            android:textAllCaps="false"
+                            android:textColor="@color/semawit_green"
+                            android:textSize="12.5sp"
+                            app:backgroundTint="#E8F5E9"
+                            app:cornerRadius="22dp"
+                            app:elevation="0dp"
+                            app:icon="@android:drawable/ic_menu_today"
+                            app:iconGravity="textStart"
+                            app:iconPadding="8dp"
+                            app:iconSize="18dp"
+                            app:iconTint="@color/semawit_green"
+                            app:strokeWidth="0dp" />
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="46dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
+                        <!-- TOMBOL EXPORT / CETAK PDF -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnExportPdf"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/poppinsbold"
+                            android:text="Export Laporan PDF"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/semawit_green"
+                            app:cornerRadius="23dp"
+                            app:elevation="1dp"
+                            app:icon="@android:drawable/ic_menu_save"
+                            app:iconGravity="textStart"
+                            app:iconPadding="8dp"
+                            app:iconSize="18dp"
+                            app:iconTint="@color/white"
+                            app:strokeWidth="0dp" />
 
-                                <ImageView
-                                    android:layout_width="18dp"
-                                    android:layout_height="18dp"
-                                    android:src="@android:drawable/ic_menu_my_calendar"
-                                    app:tint="@color/text_primary" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="8dp"
-                                    android:fontFamily="@font/poppinsbold"
-                                    android:text="Ubah Tanggal Periode"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="13sp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- SECTION RECYCLERVIEW PRATINJAU LAPORAN -->
+                <!-- SECTION RINCIAN DATA LAPORAN -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -223,44 +261,75 @@
                     android:textColor="@color/text_primary"
                     android:textSize="15sp" />
 
+                <!-- FILTER KATEGORI LAPORAN: SEMUA / PUPUK / RACUN -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFilterSemuaLaporan"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppinsbold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Semua"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/semawit_green"
+                        app:cornerRadius="19dp"
+                        app:elevation="0dp"
+                        app:strokeWidth="0dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFilterPupukLaporan"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppinsbold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Pupuk"
+                        android:textAllCaps="false"
+                        android:textColor="@color/semawit_green"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="19dp"
+                        app:elevation="0dp"
+                        app:strokeColor="@color/semawit_green"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFilterRacunLaporan"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppinsbold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Racun"
+                        android:textAllCaps="false"
+                        android:textColor="@color/semawit_green"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="19dp"
+                        app:elevation="0dp"
+                        app:strokeColor="@color/semawit_green"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvLaporanTransaksi"
+                    android:id="@+id/rvLaporan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false" />
-
-                <!-- TOMBOL EKSPOR PDF -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnExportPdf"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    app:cardBackgroundColor="@color/semawit_green"
-                    app:cardCornerRadius="26dp"
-                    app:cardElevation="3dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="54dp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@android:drawable/ic_menu_save"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:fontFamily="@font/poppinsbold"
-                            android:text="Ekspor Laporan PDF"
-                            android:textColor="@color/white"
-                            android:textSize="15sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- HEADER HIJAU DENGAN BACKGROUND DRAWABLE -->
+        <!-- HEADER HIJAU DENGAN BACKGROUND DRAWABLE (AWAL) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -69,7 +69,7 @@
                 </com.google.android.material.card.MaterialCardView>
             </RelativeLayout>
 
-            <!-- Baris Saldo Pupuk & Racun -->
+            <!-- Baris Saldo Pupuk & Racun (AWAL) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -130,7 +130,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Progress Bar Kapsul 30% -->
+            <!-- Progress Bar Kapsul 30% (AWAL) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="24dp"
@@ -162,7 +162,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- PANEL KONTEN BAWAH TOP ROUNDED -->
+        <!-- PANEL KONTEN BAWAH TOP ROUNDED (AWAL) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -177,7 +177,7 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- KARTU KAS SINKING FUND DENGAN BACKGROUND DRAWABLE -->
+                <!-- KARTU KAS SINKING FUND DENGAN BACKGROUND DRAWABLE (AWAL) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -272,7 +272,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- SECTION GRID MENU CEPAT HOME -->
+                <!-- SECTION MENU CEPAT KEBUN (GRID 1–4 MODERN) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -289,7 +289,7 @@
                     android:columnCount="2"
                     android:rowCount="2">
 
-                    <!-- Grid 1: Katalog Pupuk -->
+                    <!-- Grid 1: Tukar Pupuk -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/gridCardPupuk"
                         android:layout_width="0dp"
@@ -298,8 +298,9 @@
                         android:layout_marginEnd="6dp"
                         android:layout_marginBottom="12dp"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -309,25 +310,40 @@
                             android:padding="14dp">
 
                             <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
                                 android:background="@drawable/bg_input_pill"
-                                android:padding="6dp"
+                                android:backgroundTint="#E8F5E9"
+                                android:padding="8dp"
                                 android:src="@android:drawable/ic_menu_sort_by_size"
                                 app:tint="@color/semawit_green" />
 
-                            <TextView
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:fontFamily="@font/poppinsbold"
-                                android:text="Tukar\nPupuk"
-                                android:textColor="@color/text_primary"
-                                android:textSize="12sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsbold"
+                                    android:text="Tukar Pupuk"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsregular"
+                                    android:text="Katalog &amp; Racun"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="9.5sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Grid 2: Laporan PDF -->
+                    <!-- Grid 2: Cetak PDF -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/gridCardLaporan"
                         android:layout_width="0dp"
@@ -336,8 +352,9 @@
                         android:layout_marginStart="6dp"
                         android:layout_marginBottom="12dp"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -347,25 +364,40 @@
                             android:padding="14dp">
 
                             <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
                                 android:background="@drawable/bg_input_pill"
-                                android:padding="6dp"
+                                android:backgroundTint="#E8F5E9"
+                                android:padding="8dp"
                                 android:src="@android:drawable/ic_menu_save"
                                 app:tint="@color/semawit_green" />
 
-                            <TextView
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:fontFamily="@font/poppinsbold"
-                                android:text="Cetak\nPDF"
-                                android:textColor="@color/text_primary"
-                                android:textSize="12sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsbold"
+                                    android:text="Cetak PDF"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsregular"
+                                    android:text="Laporan Panen"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="9.5sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Grid 3: Semua Kategori -->
+                    <!-- Grid 3: Fitur KUD -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/gridCardKategori"
                         android:layout_width="0dp"
@@ -373,8 +405,9 @@
                         android:layout_columnWeight="1"
                         android:layout_marginEnd="6dp"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -384,21 +417,36 @@
                             android:padding="14dp">
 
                             <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
                                 android:background="@drawable/bg_input_pill"
-                                android:padding="6dp"
+                                android:backgroundTint="#FFF8E1"
+                                android:padding="8dp"
                                 android:src="@android:drawable/ic_dialog_dialer"
-                                app:tint="@color/gold_tile_bg" />
+                                app:tint="#D49A00" />
 
-                            <TextView
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:fontFamily="@font/poppinsbold"
-                                android:text="Fitur\nKUD"
-                                android:textColor="@color/text_primary"
-                                android:textSize="12sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsbold"
+                                    android:text="Fitur KUD"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsregular"
+                                    android:text="Input &amp; Lahan"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="9.5sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -410,8 +458,9 @@
                         android:layout_columnWeight="1"
                         android:layout_marginStart="6dp"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="2dp">
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -421,25 +470,148 @@
                             android:padding="14dp">
 
                             <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
                                 android:background="@drawable/bg_input_pill"
-                                android:padding="6dp"
+                                android:backgroundTint="#E3F2FD"
+                                android:padding="8dp"
                                 android:src="@android:drawable/ic_menu_myplaces"
-                                app:tint="@color/blue_icon_bg" />
+                                app:tint="#1976D2" />
 
-                            <TextView
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:fontFamily="@font/poppinsbold"
-                                android:text="Profil\nPetani"
-                                android:textColor="@color/text_primary"
-                                android:textSize="12sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsbold"
+                                    android:text="Profil Petani"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppinsregular"
+                                    android:text="Akun &amp; Info"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="9.5sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                 </GridLayout>
+
+                <!-- SECTION AKTIVITAS / TRANSAKSI TERAKHIR -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppinsbold"
+                    android:text="Aktivitas Terakhir"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1.5dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppinsbold"
+                                android:text="Panen Blok A Utama"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppinsregular"
+                                android:text="Hari ini, 14:20 WIB • 2.500 Kg"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppinsbold"
+                            android:text="+ Rp 2.250.000"
+                            android:textColor="@color/semawit_green"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1.5dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppinsbold"
+                                android:text="Penukaran Pupuk NPK"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppinsregular"
+                                android:text="Hari ini, 09:15 WIB • 2 Sak"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppinsbold"
+                            android:text="- Rp 900.000"
+                            android:textColor="#D32F2F"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

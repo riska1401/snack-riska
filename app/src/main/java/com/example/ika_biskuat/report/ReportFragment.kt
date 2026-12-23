@@ -1,14 +1,19 @@
 package com.example.ika_biskuat.report
 
 import android.app.DatePickerDialog
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
@@ -18,6 +23,9 @@ import com.example.ika_biskuat.R
 import com.example.ika_biskuat.databinding.FragmentReportBinding
 import com.example.ika_biskuat.model.TransaksiModel
 import com.example.ika_biskuat.network.SupabaseClient
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -50,15 +58,13 @@ class ReportFragment : Fragment() {
             (requireActivity() as? BaseActivity)?.setSelectedBottomNavItem(R.id.nav_home)
         }
 
-        // Rapikan teks tanggal agar tidak nabrak badge "Siap Cetak"
         binding.tvSelectedDate.text = "Semua Periode"
         binding.tvSelectedDate.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
 
-        // Atur RecyclerView agar punya ruang aman di atas Bottom Navigation
         binding.rvLaporanTransaksi.apply {
             layoutManager = LinearLayoutManager(requireContext())
-            clipToPadding = false
-            setPadding(paddingLeft, paddingTop, paddingRight, 140)
+            isNestedScrollingEnabled = false
+            setHasFixedSize(false)
         }
 
         loadTransaksiFromSupabase()
@@ -94,16 +100,72 @@ class ReportFragment : Fragment() {
 
     private fun bindRecyclerView(list: List<TransaksiModel>) {
         binding.rvLaporanTransaksi.adapter = ReportAdapter(list) { transaksi ->
-            val opsi = arrayOf("Edit Jumlah / Pembeli", "Hapus Transaksi")
+            val opsi = arrayOf(
+                "Tampilkan QR Struk Penebusan",
+                "Edit Jumlah / Pembeli",
+                "Hapus Transaksi"
+            )
             AlertDialog.Builder(requireContext())
                 .setTitle("Transaksi: ${transaksi.nama_pupuk}")
                 .setItems(opsi) { _, which ->
                     when (which) {
-                        0 -> showEditTransaksiDialog(transaksi)
-                        1 -> confirmDeleteTransaksi(transaksi)
+                        0 -> showQrStrukDialog(transaksi)
+                        1 -> showEditTransaksiDialog(transaksi)
+                        2 -> confirmDeleteTransaksi(transaksi)
                     }
                 }
                 .show()
+        }
+        binding.rvLaporanTransaksi.requestLayout()
+    }
+
+    private fun showQrStrukDialog(transaksi: TransaksiModel) {
+        val qrPayload = "SEMAWIT-KUD|TRX:#${transaksi.id ?: 0}|Pembeli:${transaksi.nama_pembeli}|Pupuk:${transaksi.nama_pupuk}|Qty:${transaksi.jumlah} sak|Total:Rp${transaksi.total_harga}|Tgl:${transaksi.tanggal}"
+        val qrBitmap = createQrBitmap(qrPayload)
+
+        val container = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(40, 30, 40, 20)
+        }
+
+        val ivQr = ImageView(requireContext()).apply {
+            layoutParams = LinearLayout.LayoutParams(520, 520)
+            setImageBitmap(qrBitmap)
+        }
+
+        val tvInfo = TextView(requireContext()).apply {
+            text = "Tunjukkan QR Code ini ke petugas gudang KUD saat pengambilan ${transaksi.nama_pupuk} (${transaksi.jumlah} sak)."
+            gravity = Gravity.CENTER
+            textSize = 12f
+            setPadding(16, 20, 16, 0)
+        }
+
+        container.addView(ivQr)
+        container.addView(tvInfo)
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("QR Struk Penebusan #${transaksi.id ?: "-"}")
+            .setView(container)
+            .setPositiveButton("Tutup", null)
+            .show()
+    }
+
+    private fun createQrBitmap(text: String): Bitmap {
+        val writer = QRCodeWriter()
+        val matrix = writer.encode(
+            text,
+            BarcodeFormat.QR_CODE,
+            500,
+            500,
+            mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")
+        )
+        return Bitmap.createBitmap(500, 500, Bitmap.Config.RGB_565).apply {
+            for (x in 0 until 500) {
+                for (y in 0 until 500) {
+                    setPixel(x, y, if (matrix.get(x, y)) Color.BLACK else Color.WHITE)
+                }
+            }
         }
     }
 

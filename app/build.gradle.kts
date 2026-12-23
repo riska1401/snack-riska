@@ -47,4 +47,15 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // ZXing untuk Generate QR Code
+    implementation("com.google.zxing:core:3.5.2")
+
+// CameraX untuk Preview Kamera
+    implementation("androidx.camera:camera-camera2:1.3.3")
+    implementation("androidx.camera:camera-lifecycle:1.3.3")
+    implementation("androidx.camera:camera-view:1.3.3")
+
+// ML Kit untuk Scan QR Code Real-time
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
 }

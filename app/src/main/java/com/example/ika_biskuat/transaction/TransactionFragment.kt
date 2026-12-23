@@ -1,258 +1,254 @@
 package com.example.ika_biskuat.transaction
 
-import android.content.Context
+import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
-import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
+import android.widget.BaseAdapter
+import android.widget.GridView
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.example.ika_biskuat.BaseActivity
+import com.example.ika_biskuat.NotificationActivity
 import com.example.ika_biskuat.R
-import com.example.ika_biskuat.databinding.FragmentTransactionBinding
-import com.example.ika_biskuat.model.PupukModel
-import com.example.ika_biskuat.model.TransaksiModel
-import com.example.ika_biskuat.network.SupabaseClient
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+
+data class PupukItem(
+    val nama: String,
+    val harga: String,
+    val deskripsi: String,
+    val kategori: String, // "PUPUK" atau "RACUN"
+    val iconRes: Int
+)
 
 class TransactionFragment : Fragment() {
 
-    private var _binding: FragmentTransactionBinding? = null
-    private val binding get() = _binding!!
-    private var daftarPupuk: List<PupukModel> = emptyList()
+    private val semuaItem = listOf(
+        // === KATEGORI PUPUK ===
+        PupukItem(
+            "Pupuk NPK",
+            "Rp 450.000 / sak",
+            "Kemasan 50 Kg. Pupuk majemuk 16-16-16 seimbang untuk menunjang pertumbuhan vegetatif dan bobot buah kelapa sawit.",
+            "PUPUK",
+            R.drawable.img_pupuk_npk
+        ),
+        PupukItem(
+            "Pupuk Urea",
+            "Rp 280.000 / sak",
+            "Kemasan 50 Kg. Sumber nitrogen tinggi untuk mempercepat pertumbuhan daun dan batang kelapa sawit.",
+            "PUPUK",
+            R.drawable.img_pupuk_urea
+        ),
+        PupukItem(
+            "Pupuk KCL / MOP",
+            "Rp 420.000 / sak",
+            "Kemasan 50 Kg. Meningkatkan kualitas, ukuran, dan rendemen minyak pada Tandan Buah Segar (TBS) sawit.",
+            "PUPUK",
+            R.drawable.img_pupuk_kcl
+        ),
+        PupukItem(
+            "Pupuk Dolomit",
+            "Rp 85.000 / sak",
+            "Kemasan 50 Kg. Kapur pertanian untuk menetralkan keasaman tanah gambut dan menambah unsur magnesium.",
+            "PUPUK",
+            R.drawable.img_pupuk_dolomit
+        ),
+        PupukItem(
+            "Pupuk Borate",
+            "Rp 190.000 / sak",
+            "Kemasan 25 Kg. Unsur mikro boron untuk mencegah daun keriting (hook leaf) dan meningkatkan pembentukan buah.",
+            "PUPUK",
+            R.drawable.img_pupuk_borate
+        ),
+        PupukItem(
+            "Pupuk TSP / SP-36",
+            "Rp 310.000 / sak",
+            "Kemasan 50 Kg. Memperkuat perakaran dan membantu pematangan buah kelapa sawit secara merata.",
+            "PUPUK",
+            R.drawable.img_pupuk_tsp
+        ),
+
+        // === KATEGORI RACUN / HERBISIDA ===
+        PupukItem(
+            "Herbisida / Racun",
+            "Rp 115.000 / liter",
+            "Pengendali gulma sistemik efektif untuk menjaga kebersihan piringan dan jalur panen di kebun sawit.",
+            "RACUN",
+            R.drawable.img_racun_herbisida
+        ),
+        PupukItem(
+            "Paraquat / Kontak",
+            "Rp 95.000 / liter",
+            "Racun rumput kontak kerja cepat untuk mengendalikan rumput liar di area gawangan dan pasar pikul.",
+            "RACUN",
+            R.drawable.img_racun_paraquat
+        ),
+        PupukItem(
+            "Insektisida Ulat Api",
+            "Rp 140.000 / botol",
+            "Kemasan 500 ml. Pengendali hama ulat api dan ulat kantong agar daun sawit tetap produktif.",
+            "RACUN",
+            R.drawable.img_racun_ulat_api
+        ),
+        PupukItem(
+            "Fungisida Ganoderma",
+            "Rp 165.000 / botol",
+            "Kemasan 1 liter. Membantu pencegahan dan pengendalian jamur busuk pangkal batang (Ganoderma).",
+            "RACUN",
+            R.drawable.img_racun_ganoderma
+        )
+    )
+
+    private val listTampil = mutableListOf<PupukItem>()
+    private lateinit var adapter: PupukGridAdapter
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentTransactionBinding.inflate(inflater, container, false)
-        return binding.root
+    ): View? {
+        return inflater.inflate(R.layout.fragment_transaction, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.btnBack.setOnClickListener {
-            (requireActivity() as? BaseActivity)?.setSelectedBottomNavItem(R.id.nav_home)
+        val btnBack = view.findViewById<ImageView>(R.id.btnBack)
+        val btnNotification = view.findViewById<MaterialCardView>(R.id.btnNotification)
+        val btnFilterPupuk = view.findViewById<MaterialButton>(R.id.btnFilterPupuk)
+        val btnFilterRacun = view.findViewById<MaterialButton>(R.id.btnFilterRacun)
+        val gridViewPupuk = view.findViewById<GridView>(R.id.gridViewPupuk)
+        val btnAddMorePupuk = view.findViewById<MaterialButton>(R.id.btnAddMorePupuk)
+
+        btnBack.setOnClickListener {
+            parentFragmentManager.popBackStack()
         }
 
-        // Load data pupuk dari Supabase (READ)
-        loadPupukFromSupabase()
-
-        // Tombol Tambah Katalog Pupuk Baru (CREATE)
-        binding.btnAddMorePupuk.text = "+ Tambah Pupuk"
-        binding.btnAddMorePupuk.maxLines = 1
-        binding.btnAddMorePupuk.setOnClickListener {
-            showFormPupukDialog(null)
+        // Ikon Lonceng -> Buka NotificationActivity
+        btnNotification.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationActivity::class.java))
         }
 
-        // Klik Biasa: Ajukan Penukaran / Buat Transaksi Baru (CREATE ke tabel transaksi)
-        binding.gridViewPupuk.setOnItemClickListener { _, _, position, _ ->
-            val terpilih = daftarPupuk[position]
-            showTukarPupukDialog(terpilih)
+        // Pasang Custom Adapter ke GridView
+        adapter = PupukGridAdapter(listTampil)
+        gridViewPupuk.adapter = adapter
+
+        // Default tampilkan PUPUK saat pertama kali dibuka
+        tampilkanKategori("PUPUK", btnFilterPupuk, btnFilterRacun)
+
+        // Klik tombol filter Pupuk
+        btnFilterPupuk.setOnClickListener {
+            tampilkanKategori("PUPUK", btnFilterPupuk, btnFilterRacun)
         }
 
-        // Tekan Lama (Long Click): Menu Edit / Hapus Pupuk (UPDATE & DELETE tabel pupuk)
-        binding.gridViewPupuk.setOnItemLongClickListener { _, _, position, _ ->
-            val terpilih = daftarPupuk[position]
-            val opsi = arrayOf("Edit Data Pupuk", "Hapus Pupuk")
-            AlertDialog.Builder(requireContext())
-                .setTitle(terpilih.nama_pupuk)
-                .setItems(opsi) { _, which ->
-                    when (which) {
-                        0 -> showFormPupukDialog(terpilih)
-                        1 -> confirmDeletePupuk(terpilih)
-                    }
-                }
-                .show()
-            true
+        // Klik tombol filter Racun
+        btnFilterRacun.setOnClickListener {
+            tampilkanKategori("RACUN", btnFilterPupuk, btnFilterRacun)
+        }
+
+        // Saat salah satu kartu diklik -> Munculkan BottomSheet
+        gridViewPupuk.setOnItemClickListener { _, _, position, _ ->
+            showDetailPupukBottomSheet(listTampil[position])
+        }
+
+        // Saat tombol "Ajukan Penukaran" di bawah GridView diklik
+        btnAddMorePupuk.setOnClickListener {
+            if (listTampil.isNotEmpty()) {
+                showDetailPupukBottomSheet(listTampil[0])
+            }
         }
     }
 
-    private fun loadPupukFromSupabase() {
-        SupabaseClient.apiService.getAllPupuk().enqueue(object : Callback<List<PupukModel>> {
-            override fun onResponse(call: Call<List<PupukModel>>, response: Response<List<PupukModel>>) {
-                if (!isAdded) return
-                if (response.isSuccessful) {
-                    daftarPupuk = response.body() ?: emptyList()
-                    binding.gridViewPupuk.adapter = PupukCustomAdapter(requireContext(), daftarPupuk)
-                } else {
-                    Toast.makeText(requireContext(), "Gagal memuat pupuk: ${response.code()}", Toast.LENGTH_SHORT).show()
-                }
-            }
+    private fun tampilkanKategori(
+        kategori: String,
+        btnPupuk: MaterialButton,
+        btnRacun: MaterialButton
+    ) {
+        val warnaHijau = ContextCompat.getColor(requireContext(), R.color.semawit_green)
+        val warnaPutih = ContextCompat.getColor(requireContext(), R.color.white)
 
-            override fun onFailure(call: Call<List<PupukModel>>, t: Throwable) {
-                if (!isAdded) return
-                Toast.makeText(requireContext(), "Error jaringan: ${t.message}", Toast.LENGTH_SHORT).show()
-            }
-        })
+        if (kategori == "PUPUK") {
+            btnPupuk.backgroundTintList = ColorStateList.valueOf(warnaHijau)
+            btnPupuk.setTextColor(warnaPutih)
+            btnPupuk.strokeWidth = 0
+
+            btnRacun.backgroundTintList = ColorStateList.valueOf(warnaPutih)
+            btnRacun.setTextColor(warnaHijau)
+            btnRacun.strokeColor = ColorStateList.valueOf(warnaHijau)
+            btnRacun.strokeWidth = 3
+        } else {
+            btnRacun.backgroundTintList = ColorStateList.valueOf(warnaHijau)
+            btnRacun.setTextColor(warnaPutih)
+            btnRacun.strokeWidth = 0
+
+            btnPupuk.backgroundTintList = ColorStateList.valueOf(warnaPutih)
+            btnPupuk.setTextColor(warnaHijau)
+            btnPupuk.strokeColor = ColorStateList.valueOf(warnaHijau)
+            btnPupuk.strokeWidth = 3
+        }
+
+        listTampil.clear()
+        listTampil.addAll(semuaItem.filter { it.kategori == kategori })
+        adapter.notifyDataSetChanged()
     }
 
-    // Dialog Create & Update Pupuk
-    private fun showFormPupukDialog(existingPupuk: PupukModel?) {
-        val layout = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(50, 30, 50, 10)
+    private fun showDetailPupukBottomSheet(pupuk: PupukItem) {
+        val bottomSheet = BottomSheetDialog(requireContext())
+        val viewSheet = layoutInflater.inflate(R.layout.bottom_sheet_detail_pupuk, null)
+        bottomSheet.setContentView(viewSheet)
+
+        val tvNama = viewSheet.findViewById<TextView>(R.id.tvBsNamaPupuk)
+        val tvHarga = viewSheet.findViewById<TextView>(R.id.tvBsHargaPupuk)
+        val tvDeskripsi = viewSheet.findViewById<TextView>(R.id.tvBsDeskripsiPupuk)
+        val btnTukar = viewSheet.findViewById<MaterialButton>(R.id.btnBsTukarSekarang)
+
+        tvNama.text = pupuk.nama
+        tvHarga.text = pupuk.harga
+        tvDeskripsi.text = pupuk.deskripsi
+
+        btnTukar.setOnClickListener {
+            Toast.makeText(
+                requireContext(),
+                "Pengajuan penukaran ${pupuk.nama} terkirim ke KUD!",
+                Toast.LENGTH_SHORT
+            ).show()
+            bottomSheet.dismiss()
         }
 
-        val etNama = EditText(requireContext()).apply {
-            hint = "Nama Pupuk (misal: Pupuk NPK)"
-            setText(existingPupuk?.nama_pupuk ?: "")
-        }
-        val etKategori = EditText(requireContext()).apply {
-            hint = "Kategori (misal: Pupuk Majemuk)"
-            setText(existingPupuk?.kategori ?: "")
-        }
-        val etHarga = EditText(requireContext()).apply {
-            hint = "Harga per sak (angka)"
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setText(existingPupuk?.harga?.toString() ?: "")
-        }
-        val etStok = EditText(requireContext()).apply {
-            hint = "Stok tersedia (sak)"
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setText(existingPupuk?.stok?.toString() ?: "")
-        }
-
-        layout.addView(etNama)
-        layout.addView(etKategori)
-        layout.addView(etHarga)
-        layout.addView(etStok)
-
-        val isEdit = existingPupuk != null
-        AlertDialog.Builder(requireContext())
-            .setTitle(if (isEdit) "Edit Data Pupuk" else "Tambah Pupuk Baru")
-            .setView(layout)
-            .setPositiveButton("Simpan") { _, _ ->
-                val nama = etNama.text.toString().trim()
-                val kategori = etKategori.text.toString().trim()
-                val harga = etHarga.text.toString().toIntOrNull() ?: 0
-                val stok = etStok.text.toString().toIntOrNull() ?: 0
-
-                if (nama.isEmpty() || kategori.isEmpty() || harga <= 0) {
-                    Toast.makeText(requireContext(), "Isi data pupuk dengan lengkap!", Toast.LENGTH_SHORT).show()
-                    return@setPositiveButton
-                }
-
-                val payload = PupukModel(
-                    nama_pupuk = nama,
-                    kategori = kategori,
-                    harga = harga,
-                    stok = stok,
-                    deskripsi = "Katalog Resmi KUD SEMAWIT"
-                )
-
-                if (isEdit && existingPupuk?.id != null) {
-                    SupabaseClient.apiService.updatePupuk("eq.${existingPupuk.id}", payload)
-                        .enqueue(object : Callback<List<PupukModel>> {
-                            override fun onResponse(call: Call<List<PupukModel>>, response: Response<List<PupukModel>>) {
-                                Toast.makeText(requireContext(), "Pupuk berhasil diperbarui!", Toast.LENGTH_SHORT).show()
-                                loadPupukFromSupabase()
-                            }
-                            override fun onFailure(call: Call<List<PupukModel>>, t: Throwable) {
-                                Toast.makeText(requireContext(), "Gagal update: ${t.message}", Toast.LENGTH_SHORT).show()
-                            }
-                        })
-                } else {
-                    SupabaseClient.apiService.createPupuk(payload)
-                        .enqueue(object : Callback<List<PupukModel>> {
-                            override fun onResponse(call: Call<List<PupukModel>>, response: Response<List<PupukModel>>) {
-                                Toast.makeText(requireContext(), "Pupuk baru ditambahkan!", Toast.LENGTH_SHORT).show()
-                                loadPupukFromSupabase()
-                            }
-                            override fun onFailure(call: Call<List<PupukModel>>, t: Throwable) {
-                                Toast.makeText(requireContext(), "Gagal tambah: ${t.message}", Toast.LENGTH_SHORT).show()
-                            }
-                        })
-                }
-            }
-            .setNegativeButton("Batal", null)
-            .show()
+        bottomSheet.show()
     }
 
-    private fun confirmDeletePupuk(pupuk: PupukModel) {
-        val idPupuk = pupuk.id ?: return
-        AlertDialog.Builder(requireContext())
-            .setTitle("Hapus Pupuk")
-            .setMessage("Yakin ingin menghapus ${pupuk.nama_pupuk} dari database?")
-            .setPositiveButton("Hapus") { _, _ ->
-                SupabaseClient.apiService.deletePupuk("eq.$idPupuk").enqueue(object : Callback<Void> {
-                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
-                        Toast.makeText(requireContext(), "Pupuk dihapus!", Toast.LENGTH_SHORT).show()
-                        loadPupukFromSupabase()
-                    }
-                    override fun onFailure(call: Call<Void>, t: Throwable) {
-                        Toast.makeText(requireContext(), "Gagal hapus: ${t.message}", Toast.LENGTH_SHORT).show()
-                    }
-                })
-            }
-            .setNegativeButton("Batal", null)
-            .show()
-    }
+    private inner class PupukGridAdapter(
+        private val items: List<PupukItem>
+    ) : BaseAdapter() {
 
-    // Dialog Transaksi Penebusan Pupuk -> Insert ke tabel 'transaksi'
-    private fun showTukarPupukDialog(pupuk: PupukModel) {
-        val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val namaUser = sharedPref.getString("username", "Anggota KUD") ?: "Anggota KUD"
+        override fun getCount(): Int = items.size
+        override fun getItem(position: Int): Any = items[position]
+        override fun getItemId(position: Int): Long = position.toLong()
 
-        val etJumlah = EditText(requireContext()).apply {
-            hint = "Jumlah sak (misal: 2)"
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setText("1")
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+            val itemView = convertView ?: layoutInflater.inflate(
+                R.layout.item_pupuk_grid,
+                parent,
+                false
+            )
+
+            val ivPupuk = itemView.findViewById<ImageView>(R.id.ivPupukImage)
+            val tvHarga = itemView.findViewById<TextView>(R.id.tvPupukHarga)
+            val tvNama = itemView.findViewById<TextView>(R.id.tvPupukNama)
+
+            val item = items[position]
+            ivPupuk.setImageResource(item.iconRes)
+            tvHarga.text = item.harga
+            tvNama.text = item.nama
+
+            return itemView
         }
-
-        val container = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(50, 20, 50, 10)
-            addView(etJumlah)
-        }
-
-        AlertDialog.Builder(requireContext())
-            .setTitle("Penebusan ${pupuk.nama_pupuk}")
-            .setMessage("Harga: Rp ${pupuk.harga} / sak\nMasukkan jumlah sak yang ingin ditebus:")
-            .setView(container)
-            .setPositiveButton("Proses Transaksi") { _, _ ->
-                val qty = etJumlah.text.toString().toIntOrNull() ?: 1
-                val totalHarga = qty * pupuk.harga
-                val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-
-                val transaksiBaru = TransaksiModel(
-                    nama_pembeli = namaUser,
-                    nama_pupuk = pupuk.nama_pupuk,
-                    jumlah = qty,
-                    total_harga = totalHarga,
-                    tanggal = todayStr
-                )
-
-                SupabaseClient.apiService.createTransaksi(transaksiBaru)
-                    .enqueue(object : Callback<List<TransaksiModel>> {
-                        override fun onResponse(call: Call<List<TransaksiModel>>, response: Response<List<TransaksiModel>>) {
-                            if (response.isSuccessful) {
-                                Toast.makeText(requireContext(), "Transaksi tercatat di Laporan!", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(requireContext(), "Gagal mencatat transaksi", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                        override fun onFailure(call: Call<List<TransaksiModel>>, t: Throwable) {
-                            Toast.makeText(requireContext(), "Error: ${t.message}", Toast.LENGTH_SHORT).show()
-                        }
-                    })
-            }
-            .setNegativeButton("Batal", null)
-            .show()
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }
