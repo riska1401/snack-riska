@@ -406,8 +406,8 @@
 
             <!-- Foto Profil Melingkar + Ikon Pensil Edit Profil -->
             <FrameLayout
-                android:layout_width="104dp"
-                android:layout_height="104dp"
+                android:layout_width="108dp"
+                android:layout_height="108dp"
                 android:layout_gravity="center_horizontal">
 
                 <com.google.android.material.card.MaterialCardView
@@ -424,6 +424,7 @@
                         android:id="@+id/ivProfilePhoto"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:contentDescription="Foto Profil"
                         android:scaleType="centerCrop"
                         android:src="@drawable/fotoku" />
                 </com.google.android.material.card.MaterialCardView>
@@ -431,22 +432,25 @@
                 <!-- Tombol Pensil Kecil untuk Edit Profil -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnEditProfile"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="bottom|end"
-                    android:layout_marginEnd="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_marginBottom="2dp"
                     android:clickable="true"
+                    android:contentDescription="Edit Profil"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
                     app:cardBackgroundColor="@color/semawit_green"
-                    app:cardCornerRadius="15dp"
-                    app:cardElevation="5dp"
+                    app:cardCornerRadius="17dp"
+                    app:cardElevation="6dp"
+                    app:rippleColor="#FFD54F"
                     app:strokeColor="@color/white"
                     app:strokeWidth="2dp">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
                         android:layout_gravity="center"
                         android:src="@android:drawable/ic_menu_edit"
                         app:tint="@color/white" />

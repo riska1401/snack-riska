@@ -18,60 +18,185 @@
 
     <!-- Header Atas Hijau SEMAWIT -->
     <LinearLayout
+        android:id="@+id/layoutHeaderScan"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#D90C6237"
+        android:background="#E60C6237"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="18dp"
-        android:paddingVertical="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/btnCloseScan"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:padding="4dp"
-            android:src="@android:drawable/ic_menu_revert"
-            app:tint="@android:color/white" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            app:cardBackgroundColor="#1B7A48"
+            app:cardCornerRadius="19dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#48A874"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/btnCloseScan"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Tutup Scanner"
+                android:focusable="true"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_back_white"
+                app:tint="@android:color/white" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsbold"
+                android:text="Scan QR Struk / Pupuk KUD"
+                android:textColor="@android:color/white"
+                android:textSize="16.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:text="Verifikasi penebusan pupuk otomatis"
+                android:textColor="#D4EDE0"
+                android:textSize="11sp" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_input_pill"
+            android:backgroundTint="#197041"
             android:fontFamily="@font/poppinsbold"
-            android:text="Scan QR Struk / Pupuk KUD"
-            android:textColor="@android:color/white"
-            android:textSize="17sp" />
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:text="QR"
+            android:textColor="#FFD54F"
+            android:textSize="10.5sp" />
     </LinearLayout>
 
+    <!-- Label Petunjuk di Atas Kotak Bidik -->
+    <TextView
+        android:id="@+id/tvHintScan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:background="#CC082E1A"
+        android:fontFamily="@font/poppinsregular"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
+        android:text="Posisikan QR Code di dalam bingkai"
+        android:textColor="#FFD54F"
+        android:textSize="11.5sp"
+        app:layout_constraintBottom_toTopOf="@+id/viewScanFrame"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <!-- Kotak Bidik QR Code di Tengah Layar -->
-    <View
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/viewScanFrame"
         android:layout_width="245dp"
         android:layout_height="245dp"
-        android:background="@drawable/scan_border"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#FFD54F"
+        app:strokeWidth="2dp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/scan_border" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Tombol Flash Kecil di Bawah Bingkai -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnToggleFlash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#CC0C6237"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewScanFrame"
+        app:strokeColor="#FFD54F"
+        app:strokeWidth="1dp">
+
+        <TextView
+            android:id="@+id/tvFlashStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppinsbold"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:text="Flash: Off"
+            android:textColor="@android:color/white"
+            android:textSize="11.5sp" />
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Panel Informasi Bawah -->
-    <TextView
-        android:id="@+id/tvScanResult"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:background="#D90C6237"
-        android:fontFamily="@font/poppinsbold"
-        android:gravity="center"
-        android:padding="14dp"
-        android:text="Arahkan kamera ke QR Code Struk Penebusan Pupuk"
-        android:textColor="@android:color/white"
-        android:textSize="13sp"
+        android:layout_marginHorizontal="18dp"
+        android:layout_marginBottom="20dp"
+        app:cardBackgroundColor="#F20C6237"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="#FFD54F"
+        app:strokeWidth="1.2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:background="#FFD54F" />
+
+            <TextView
+                android:id="@+id/tvScanResult"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppinsbold"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:text="Arahkan kamera ke QR Code Struk Penebusan Pupuk"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,14 +5,53 @@
     android:layout_height="match_parent"
     android:background="@color/semawit_green">
 
-    <!-- HALO LINGKARAN DI BELAKANG LOGO -->
+    <!-- AURA ATAS -->
+    <View
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="-240dp"
+        android:alpha="0.42"
+        android:background="@drawable/bg_splash_halo" />
+
+    <!-- HALO UTAMA DI BELAKANG LOGO -->
     <View
         android:id="@+id/viewSplashHalo"
-        android:layout_width="280dp"
-        android:layout_height="280dp"
+        android:layout_width="340dp"
+        android:layout_height="340dp"
         android:layout_centerInParent="true"
-        android:layout_marginBottom="44dp"
+        android:layout_marginBottom="46dp"
         android:background="@drawable/bg_splash_halo" />
+
+    <!-- GLOW BAWAH -->
+    <View
+        android:layout_width="420dp"
+        android:layout_height="260dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="-130dp"
+        android:alpha="0.26"
+        android:background="@drawable/bg_splash_halo" />
+
+    <!-- AKSEN SUDUT ATAS -->
+    <View
+        android:layout_width="96dp"
+        android:layout_height="2dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="28dp"
+        android:background="#66FFD54F" />
+
+    <View
+        android:layout_width="96dp"
+        android:layout_height="2dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="28dp"
+        android:background="#66FFD54F" />
 
     <!-- KONTEN UTAMA -->
     <LinearLayout
@@ -22,69 +61,120 @@
         android:layout_centerInParent="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="32dp">
+        android:paddingHorizontal="28dp">
 
-        <!-- RING EMAS GANDA -->
+        <!-- LAPIS 1: AURA EMAS -->
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="198dp"
-            android:layout_height="198dp"
-            app:cardBackgroundColor="#1A000000"
-            app:cardCornerRadius="99dp"
-            app:cardElevation="8dp"
-            app:strokeColor="#B3FFD54F"
-            app:strokeWidth="1.5dp">
+            android:layout_width="236dp"
+            android:layout_height="236dp"
+            app:cardBackgroundColor="#1CFFCA28"
+            app:cardCornerRadius="118dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#66FFD54F"
+            app:strokeWidth="1.2dp">
 
-            <!-- CROP KOIN EMAS SEMAWIT -->
+            <!-- LAPIS 2: BEZEL KOIN -->
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="180dp"
-                android:layout_height="180dp"
+                android:layout_width="208dp"
+                android:layout_height="208dp"
                 android:layout_gravity="center"
-                app:cardBackgroundColor="@color/semawit_green"
-                app:cardCornerRadius="90dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                app:cardBackgroundColor="#2E000000"
+                app:cardCornerRadius="104dp"
+                app:cardElevation="16dp"
+                app:strokeColor="#FFD54F"
+                app:strokeWidth="2.5dp">
 
-                <ImageView
-                    android:id="@+id/imgLogoSplash"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Logo SEMAWIT"
-                    android:scaleType="centerCrop"
-                    android:scaleX="1.9"
-                    android:scaleY="1.9"
-                    android:src="@drawable/logosemawit"
-                    android:translationY="5dp" />
+                <!-- LAPIS 3: KOIN SEMAWIT -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="188dp"
+                    android:layout_height="188dp"
+                    android:layout_gravity="center"
+                    app:cardBackgroundColor="@color/semawit_green"
+                    app:cardCornerRadius="94dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#59000000"
+                    app:strokeWidth="2dp">
+
+                    <ImageView
+                        android:id="@+id/imgLogoSplash"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Logo SEMAWIT"
+                        android:scaleType="centerCrop"
+                        android:scaleX="1.9"
+                        android:scaleY="1.9"
+                        android:src="@drawable/logosemawit"
+                        android:translationY="5dp" />
+                </com.google.android.material.card.MaterialCardView>
             </com.google.android.material.card.MaterialCardView>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- TAG KATEGORI -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_input_pill"
+            android:backgroundTint="#1B7D48"
+            android:fontFamily="@font/poppinsbold"
+            android:letterSpacing="0.12"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="4dp"
+            android:text="SINKING FUND • KUD"
+            android:textColor="#FFD54F"
+            android:textSize="10sp" />
 
         <!-- JUDUL -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="10dp"
             android:fontFamily="@font/poppinsbold"
-            android:letterSpacing="0.12"
+            android:letterSpacing="0.2"
+            android:shadowColor="#66000000"
+            android:shadowDx="0"
+            android:shadowDy="4"
+            android:shadowRadius="10"
             android:text="SEMAWIT"
             android:textColor="@color/white"
-            android:textSize="32sp" />
+            android:textSize="36sp" />
 
-        <!-- AKSEN GARIS EMAS TIPIS -->
-        <View
-            android:layout_width="44dp"
-            android:layout_height="2dp"
-            android:layout_marginTop="8dp"
-            android:background="#FFD54F" />
+        <!-- DIVIDER EMAS -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="38dp"
+                android:layout_height="1.5dp"
+                android:background="#99FFD54F" />
+
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@drawable/bg_input_pill"
+                android:backgroundTint="#FFD54F" />
+
+            <View
+                android:layout_width="38dp"
+                android:layout_height="1.5dp"
+                android:background="#99FFD54F" />
+        </LinearLayout>
 
         <!-- SUBJUDUL -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:fontFamily="@font/poppinsregular"
             android:gravity="center"
-            android:lineSpacingExtra="3dp"
+            android:lineSpacingExtra="4dp"
             android:text="Sistem Manajemen Hasil Panen\n&amp; Lahan Sawit"
-            android:textColor="#E3F3E7"
+            android:textColor="#ECF8F0"
             android:textSize="13.5sp" />
     </LinearLayout>
 
@@ -94,29 +184,41 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="36dp"
         android:gravity="center_horizontal"
         android:orientation="vertical">
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/progressSplash"
-            android:layout_width="136dp"
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="176dp"
             android:layout_height="wrap_content"
-            android:indeterminate="true"
-            app:indeterminateAnimationType="contiguous"
-            app:indicatorColor="#FFD54F"
-            app:trackColor="#33FFFFFF"
-            app:trackCornerRadius="3dp"
-            app:trackThickness="4dp" />
+            app:cardBackgroundColor="#24000000"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#4DFFD54F"
+            app:strokeWidth="1dp">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressSplash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="7dp"
+                app:indeterminateAnimationType="disjoint"
+                app:indicatorColor="#FFD54F"
+                app:trackColor="#26FFFFFF"
+                app:trackCornerRadius="3dp"
+                app:trackThickness="4dp" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/poppinsbold"
-            android:letterSpacing="0.04"
-            android:text="KUD • Versi 1.0"
-            android:textColor="#E8F5E9"
-            android:textSize="11.5sp" />
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppinsregular"
+            android:letterSpacing="0.08"
+            android:text="VERSI 1.0 • PCR"
+            android:textColor="#B8DFC7"
+            android:textSize="10.5sp" />
     </LinearLayout>
 </RelativeLayout>

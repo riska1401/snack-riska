@@ -9,6 +9,7 @@ import com.example.ika_biskuat.home.HomeFragment
 import com.example.ika_biskuat.profile.ProfileFragment
 import com.example.ika_biskuat.report.ReportFragment
 import com.example.ika_biskuat.transaction.TransactionFragment
+
 class BaseActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBaseBinding

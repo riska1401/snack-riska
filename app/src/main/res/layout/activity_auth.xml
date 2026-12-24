@@ -6,25 +6,35 @@
     android:background="@color/semawit_green"
     android:orientation="vertical">
 
-    <!-- HEADER HIJAU -->
+    <!-- HEADER HIJAU + LOGO KOIN SEMAWIT -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="168dp"
+        android:layout_height="182dp"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp">
+        android:paddingHorizontal="24dp"
+        android:paddingTop="8dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_input_pill"
-            android:backgroundTint="#1E7A4A"
-            android:fontFamily="@font/poppinsbold"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="3dp"
-            android:text="SEMAWIT"
-            android:textColor="#FFD54F"
-            android:textSize="11sp" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            app:cardBackgroundColor="@color/semawit_green"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="3dp"
+            app:strokeColor="#FFD54F"
+            app:strokeWidth="1.5dp">
+
+            <ImageView
+                android:id="@+id/ivLogoSemawit"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Logo SEMAWIT"
+                android:scaleType="centerCrop"
+                android:scaleX="1.9"
+                android:scaleY="1.9"
+                android:src="@drawable/logosemawit"
+                android:translationY="2dp" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="wrap_content"
@@ -33,12 +43,13 @@
             android:fontFamily="@font/poppinsbold"
             android:text="Welcome"
             android:textColor="@color/white"
-            android:textSize="30sp" />
+            android:textSize="28sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppinsregular"
+            android:gravity="center"
             android:text="Masuk untuk mengelola akun &amp; transaksi KUD"
             android:textColor="#D4EDE0"
             android:textSize="12sp" />
@@ -66,8 +77,8 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:paddingHorizontal="28dp"
-                android:paddingTop="32dp"
-                android:paddingBottom="28dp">
+                android:paddingTop="28dp"
+                android:paddingBottom="36dp">
 
                 <!-- Label & Input Username / Email -->
                 <TextView
@@ -143,6 +154,7 @@
                         android:imeOptions="actionDone"
                         android:inputType="textPassword"
                         android:paddingHorizontal="20dp"
+                        android:paddingEnd="48dp"
                         android:paddingVertical="0dp"
                         android:singleLine="true"
                         android:textColor="@color/text_primary"

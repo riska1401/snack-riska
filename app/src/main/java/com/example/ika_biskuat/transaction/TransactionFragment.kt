@@ -13,6 +13,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.example.ika_biskuat.BaseActivity
 import com.example.ika_biskuat.NotificationActivity
 import com.example.ika_biskuat.R
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -126,8 +127,10 @@ class TransactionFragment : Fragment() {
         val gridViewPupuk = view.findViewById<GridView>(R.id.gridViewPupuk)
         val btnAddMorePupuk = view.findViewById<MaterialButton>(R.id.btnAddMorePupuk)
 
+        // Kembali ke tab Home di BaseActivity
         btnBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
+            (activity as? BaseActivity)?.setSelectedBottomNavItem(R.id.nav_home)
+                ?: requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
         // Ikon Lonceng -> Buka NotificationActivity

@@ -21,10 +21,10 @@
         android:layout_width="match_parent"
         android:layout_height="72dp"
         android:background="@drawable/bg_bottom_nav_rounded"
-        app:elevation="8dp"
+        android:paddingHorizontal="12dp"
+        app:elevation="12dp"
         app:itemActiveIndicatorStyle="@style/SemawitBottomNavIndicator"
         app:itemIconSize="22dp"
-        app:itemIconTint="@color/text_primary"
         app:labelVisibilityMode="unlabeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:menu="@menu/bottom_nav_menu" />

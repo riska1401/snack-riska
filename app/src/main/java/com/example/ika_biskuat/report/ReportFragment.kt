@@ -1,11 +1,11 @@
 package com.example.ika_biskuat.report
 
 import android.app.DatePickerDialog
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -23,6 +23,7 @@ import com.example.ika_biskuat.R
 import com.example.ika_biskuat.databinding.FragmentReportBinding
 import com.example.ika_biskuat.model.TransaksiModel
 import com.example.ika_biskuat.network.SupabaseClient
+import com.google.android.material.button.MaterialButton
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -40,6 +41,8 @@ class ReportFragment : Fragment() {
     private val binding get() = _binding!!
 
     private var selectedDateStr: String = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+    private var isFilteredByDate: Boolean = false
+    private var selectedCategory: String = "SEMUA" // SEMUA | PUPUK | RACUN
     private var allTransaksiList: List<TransaksiModel> = emptyList()
     private var displayedList: List<TransaksiModel> = emptyList()
 
@@ -58,23 +61,56 @@ class ReportFragment : Fragment() {
             (requireActivity() as? BaseActivity)?.setSelectedBottomNavItem(R.id.nav_home)
         }
 
-        binding.tvSelectedDate.text = "Semua Periode"
-        binding.tvSelectedDate.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+        binding.tvPeriode.text = "Semua Periode"
 
-        binding.rvLaporanTransaksi.apply {
+        binding.rvLaporan.apply {
             layoutManager = LinearLayoutManager(requireContext())
             isNestedScrollingEnabled = false
             setHasFixedSize(false)
         }
 
+        setupFilterButtons()
         loadTransaksiFromSupabase()
 
-        binding.btnSelectDate.setOnClickListener {
+        binding.btnUbahPeriode.setOnClickListener {
             showDatePickerDialog()
         }
 
         binding.btnExportPdf.setOnClickListener {
             generatePdfReport()
+        }
+    }
+
+    private fun setupFilterButtons() {
+        val green = requireContext().getColor(R.color.semawit_green)
+        val white = requireContext().getColor(R.color.white)
+
+        fun updateChipStyles(active: String) {
+            fun styleBtn(btn: MaterialButton, isActive: Boolean) {
+                btn.backgroundTintList = ColorStateList.valueOf(if (isActive) green else white)
+                btn.setTextColor(if (isActive) white else green)
+            }
+            styleBtn(binding.btnFilterSemuaLaporan, active == "SEMUA")
+            styleBtn(binding.btnFilterPupukLaporan, active == "PUPUK")
+            styleBtn(binding.btnFilterRacunLaporan, active == "RACUN")
+        }
+
+        updateChipStyles(selectedCategory)
+
+        binding.btnFilterSemuaLaporan.setOnClickListener {
+            selectedCategory = "SEMUA"
+            updateChipStyles(selectedCategory)
+            applyFilters()
+        }
+        binding.btnFilterPupukLaporan.setOnClickListener {
+            selectedCategory = "PUPUK"
+            updateChipStyles(selectedCategory)
+            applyFilters()
+        }
+        binding.btnFilterRacunLaporan.setOnClickListener {
+            selectedCategory = "RACUN"
+            updateChipStyles(selectedCategory)
+            applyFilters()
         }
     }
 
@@ -84,8 +120,7 @@ class ReportFragment : Fragment() {
                 if (!isAdded) return
                 if (response.isSuccessful) {
                     allTransaksiList = response.body() ?: emptyList()
-                    displayedList = allTransaksiList
-                    bindRecyclerView(displayedList)
+                    applyFilters()
                 } else {
                     Toast.makeText(requireContext(), "Gagal memuat laporan: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
@@ -98,8 +133,22 @@ class ReportFragment : Fragment() {
         })
     }
 
+    private fun applyFilters() {
+        displayedList = allTransaksiList.filter { trx ->
+            val matchDate = !isFilteredByDate || trx.tanggal == selectedDateStr
+            val namaLower = trx.nama_pupuk.lowercase(Locale.getDefault())
+            val matchCategory = when (selectedCategory) {
+                "PUPUK" -> !namaLower.contains("racun") && !namaLower.contains("herbisida") && !namaLower.contains("pestisida")
+                "RACUN" -> namaLower.contains("racun") || namaLower.contains("herbisida") || namaLower.contains("pestisida")
+                else -> true
+            }
+            matchDate && matchCategory
+        }
+        bindRecyclerView(displayedList)
+    }
+
     private fun bindRecyclerView(list: List<TransaksiModel>) {
-        binding.rvLaporanTransaksi.adapter = ReportAdapter(list) { transaksi ->
+        binding.rvLaporan.adapter = ReportAdapter(list) { transaksi ->
             val opsi = arrayOf(
                 "Tampilkan QR Struk Penebusan",
                 "Edit Jumlah / Pembeli",
@@ -116,7 +165,7 @@ class ReportFragment : Fragment() {
                 }
                 .show()
         }
-        binding.rvLaporanTransaksi.requestLayout()
+        binding.rvLaporan.requestLayout()
     }
 
     private fun showQrStrukDialog(transaksi: TransaksiModel) {
@@ -211,6 +260,7 @@ class ReportFragment : Fragment() {
                             Toast.makeText(requireContext(), "Transaksi diperbarui!", Toast.LENGTH_SHORT).show()
                             loadTransaksiFromSupabase()
                         }
+
                         override fun onFailure(call: Call<List<TransaksiModel>>, t: Throwable) {
                             Toast.makeText(requireContext(), "Gagal update: ${t.message}", Toast.LENGTH_SHORT).show()
                         }
@@ -231,6 +281,7 @@ class ReportFragment : Fragment() {
                         Toast.makeText(requireContext(), "Transaksi berhasil dihapus!", Toast.LENGTH_SHORT).show()
                         loadTransaksiFromSupabase()
                     }
+
                     override fun onFailure(call: Call<Void>, t: Throwable) {
                         Toast.makeText(requireContext(), "Gagal hapus: ${t.message}", Toast.LENGTH_SHORT).show()
                     }
@@ -246,9 +297,9 @@ class ReportFragment : Fragment() {
             requireContext(),
             { _, selectedYear, selectedMonth, selectedDay ->
                 selectedDateStr = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
-                binding.tvSelectedDate.text = selectedDateStr
-                displayedList = allTransaksiList.filter { it.tanggal == selectedDateStr }
-                bindRecyclerView(displayedList)
+                isFilteredByDate = true
+                binding.tvPeriode.text = selectedDateStr
+                applyFilters()
                 Toast.makeText(requireContext(), "Menampilkan tanggal: $selectedDateStr", Toast.LENGTH_SHORT).show()
             },
             calendar.get(Calendar.YEAR),
@@ -269,9 +320,10 @@ class ReportFragment : Fragment() {
             listOf(it.tanggal, it.nama_pupuk, "${it.nama_pembeli} (${it.jumlah} sak)", "Rp ${it.total_harga}")
         }
 
+        val labelPeriode = if (isFilteredByDate) selectedDateStr else "Semua"
         PdfExporter.exportToPdf(
             context = requireContext(),
-            fileName = "Laporan_SEMAWIT_$selectedDateStr",
+            fileName = "Laporan_SEMAWIT_$labelPeriode",
             title = "LAPORAN TRANSAKSI PUPUK KUD SEMAWIT",
             headers = headers,
             dataRows = dataRows
